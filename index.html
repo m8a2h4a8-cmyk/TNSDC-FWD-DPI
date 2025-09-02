@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Digital Portfolio</title>
+
+  <style>
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+      font-family: 'Poppins', sans-serif;
+
+    }
+
+    body {
+
+      background: linear-gradient(120deg, #6a11cb, #2575fc);
+
+      color: #fff;
+
+      overflow-x: hidden;
+
+      scroll-behavior: smooth;
+
+    }
+
+    /* Navbar */
+
+    nav {
+
+      position: fixed;
+
+      top: 0;
+
+      width: 100%;
+
+      display: flex;
+
+      justify-content: center;
+
+      background: rgba(0,0,0,0.3);
+
+      backdrop-filter: blur(8px);
+
+      z-index: 100;
+
+      padding: 15px 0;
+
+      animation: slideDown 1.2s ease;
+
+    }
+
+    nav a {
+
+      color: #fff;
+
+      margin: 0 20px;
+
+      text-decoration: none;
+
+      font-weight: 600;
+
+      position: relative;
+
+      transition: 0.4s;
+
+    }
+
+    nav a::after {
+
+      content: '';
+
+      position: absolute;
+
+      width: 0;
+
+      height: 3px;
+
+      left: 0;
+
+      bottom: -5px;
+
+      background: #ffea00;
+
+      transition: width 0.4s;
+
+    }
+
+    nav a:hover::after {
+
+      width: 100%;
+
+    }
+
+    nav a:hover {
+
+      color: #ffea00;
+
+      transform: scale(1.2) rotate(-5deg);
+
+    }
+
+    header {
+
+      height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      align-items: center;
+
+      text-align: center;
+
+      animation: fadeIn 2s ease-in-out;
+
+    }
+
+    header img {
+
+      width: 180px;
+
+      height: 180px;
+
+      border-radius: 50%;
+
+      border: 5px solid #fff;
+
+      margin-bottom: 20px;
+
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+
+      animation: bounce 3s infinite, glowImg 4s infinite;
+
+      transition: transform 0.6s ease;
+
+    }
+
+    header img:hover {
+
+      transform: rotate(360deg) scale(1.2);
+
+    }
+
+    header h1 {
+
+      font-size: 3rem;
+
+      margin-bottom: 10px;
+
+      animation: typing 5s steps(20) infinite alternate;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      border-right: 3px solid #fff;
+
+    }
+
+    header p {
+
+      font-size: 1.3rem;
+
+      opacity: 0.9;
+
+      animation: fadeInUp 2s ease;
+
+    }
+
+    section {
+
+      padding: 80px 10%;
+
+      text-align: center;
+
+      opacity: 0;
+
+      transform: translateY(50px);
+
+      transition: all 1s ease;
+
+    }
+
+    section.show {
+
+      opacity: 1;
+
+      transform: translateY(0);
+
+    }
+
+    section h2 {
+
+      font-size: 2.5rem;
+
+      margin-bottom: 20px;
+
+      position: relative;
+
+      animation: popIn 1.5s ease;
+
+    }
+
+    section h2::after {
+
+      content: '';
+
+      width: 80px;
+
+      height: 4px;
+
+      background: #fff;
+
+      display: block;
+
+      margin: 10px auto;
+
+      border-radius: 2px;
+
+      animation: glow 2s infinite;
+
+    }
+
+    .about p {
+
+      animation: slideUp 1.5s ease;
+
+    }
+
+    .projects button {
+
+      padding: 12px 25px;
+
+      background: #fff;
+
+      color: #2575fc;
+
+      font-weight: bold;
+
+      border: none;
+
+      border-radius: 30px;
+
+      cursor: pointer;
+
+      transition: all 0.4s ease;
+
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+
+      animation: pulse 2s infinite, float 3s infinite;
+
+    }
+
+    .projects button:hover {
+
+      transform: scale(1.3) rotate(10deg);
+
+      background: #ffea00;
+
+      color: #000;
+
+      box-shadow: 0 0 35px #ffea00;
+
+    }
+
+    .skills span {
+
+      display: inline-block;
+
+      background: rgba(255,255,255,0.2);
+
+      padding: 10px 20px;
+
+      border-radius: 20px;
+
+      margin: 10px;
+
+      font-weight: 500;
+
+      transition: all 0.4s;
+
+      animation: float 4s infinite alternate, fadeIn 3s ease;
+
+    }
+
+    .skills span:hover {
+
+      background: #fff;
+
+      color: #2575fc;
+
+      transform: scale(1.3) rotate(-10deg);
+
+    }
+
+    form input, form textarea {
+
+      width: 100%;
+
+      padding: 12px;
+
+      margin: 10px 0;
+
+      border: none;
+
+      border-radius: 8px;
+
+      outline: none;
+
+      transition: 0.3s;
+
+    }
+
+    form input:focus, form textarea:focus {
+
+      transform: scale(1.05) rotate(1deg);
+
+      box-shadow: 0 0 20px #ffea00;
+
+    }
+
+    form button {
+
+      background: #fff;
+
+      color: #2575fc;
+
+      font-weight: bold;
+
+      padding: 12px 20px;
+
+      border: none;
+
+      border-radius: 30px;
+
+      cursor: pointer;
+
+      transition: all 0.3s;
+
+      animation: swing 3s infinite;
+
+    }
+
+    form button:hover {
+
+      background: #ffea00;
+
+      color: #000;
+
+      transform: scale(1.3) rotate(-5deg);
+
+      box-shadow: 0 0 25px #ffea00;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      padding: 20px;
+
+      background: rgba(0,0,0,0.3);
+
+      margin-top: 50px;
+
+      animation: fadeInUp 2s ease;
+
+    }
+
+    /* Animations */
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @keyframes glow { 0% { box-shadow: 0 0 5px #fff; } 50% { box-shadow: 0 0 25px #fff; } 100% { box-shadow: 0 0 5px #fff; } }
+
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px);} to { opacity: 1; transform: translateY(0);} }
+
+    @keyframes popIn { from { transform: scale(0.5); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+
+    @keyframes pulse { 0% { transform: scale(1);} 50% { transform: scale(1.1);} 100% { transform: scale(1);} }
+
+    @keyframes float { 0%, 100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+
+    @keyframes swing { 0% { transform: rotate(0deg);} 50% { transform: rotate(8deg);} 100% { transform: rotate(0deg);} }
+
+    @keyframes slideDown { from { transform: translateY(-100%);} to { transform: translateY(0);} }
+
+    @keyframes glowImg { 0% { box-shadow: 0 0 15px #fff;} 50% { box-shadow: 0 0 40px #ffea00;} 100% { box-shadow: 0 0 15px #fff;} }
+
+  </style>
+
+</head>
+
+<body>
+
+  <nav>
+
+    <a href="#about">About</a>
+
+    <a href="#projects">Projects</a>
+
+    <a href="#skills">Skills</a>
+
+    <a href="#contact">Contact</a>
+
+  </nav>
+
+  <header>
+
+    <img src="https://i.postimg.cc/9fcs52Wg/Snapchat-1441123358.jpg" alt="Profile">
+
+    <h1>Hello, I'm Mahalakshmi</h1>
+
+    <p>Frontend Developer | Designer | Creator</p>
+
+  </header>
+
+  <section id="about" class="about">
+
+    <h2>About Me</h2>
+
+    <p>I am passionate about building beautiful and functional digital experiences. I love coding, designing, and bringing ideas to life with creativity and technology.</p>
+
+  </section>
+
+  <section id="projects" class="projects">
+
+    <h2>Projects</h2>
+
+    <p>Check out my latest work below:</p>
+
+    <button onclick="alert('Redirecting to my project...')">Click to View My Project</button>
+
+  </section>
+
+  <section id="skills" class="skills">
+
+    <h2>Skills</h2>
+
+    <span>HTML</span>
+
+    <span>CSS</span>
+
+    <span>JavaScript</span>
+
+    <span>React</span>
+
+    <span>UI/UX Design</span>
+
+  </section>
+
+  <section id="contact" class="contact">
+
+    <h2>Contact Me</h2>
+
+    <form onsubmit="event.preventDefault(); alert('Message Sent!');">
+
+      <input type="text" placeholder="Your Name" required>
+
+      <input type="email" placeholder="Your Email" required>
+
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+
+      <button type="submit">Send</button>
+
+    </form>
+
+  </section>
+
+  <footer>
+
+    <p>© 2025 Mahalakshmi | All Rights Reserved</p>
+
+  </footer>
+
+  <script>
+
+    // Scroll animations for sections
+
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+
+      const triggerBottom = window.innerHeight * 0.8;
+
+      sections.forEach(sec => {
+
+        const secTop = sec.getBoundingClientRect().top;
+
+        if (secTop < triggerBottom) {
+
+          sec.classList.add('show');
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+
